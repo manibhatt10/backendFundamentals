@@ -1,0 +1,78 @@
+Request-Response Model 
+
+Client sends a request to the server 
+
+Server parses the request 
+
+Parsing means taking un-structured or semi-structured data and transforming it to a structured format that a program can inspect, validate and act on 
+
+Server processes the request 
+
+Server sends a response 
+
+Client parses the response and consumes it 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Where is this model used? 
+
+Web, HTTP, DNS, SFTP (SSH sub-protocol) 
+
+Remote Procedure Call(RPC) 
+
+APIs (REST, GraphQL) 
+
+SQL and database protocols 
+
+ 
+
+ 
+
+Anatomy of a Request/Response 
+
+The structure of a request or response is defined by both the client and the server. Both have to agree on the structure. 
+
+The structure depends upon the protocol and message format used. 
+
+Request or response has a boundary. 
+
+ 
+
+ 
+
+Example: Building an image upload service  
+
+ 
+
+Consider that we want to upload a 10MB image. 
+
+There are 2 ways to do it: 
+   1. Send the whole image in a single request (simple but not resumable).  
+
+Chunk the image, send each chunk as a request. (resumable) 
+
+
+ 
+
+ 
+
+Where doesn't the Request/Response model work well? 
+
+Notifications 
+
+Very long running request 
+
+Chatting applications 
+
+When the client disconnects (the server cannot deliver the response back) 
+
+ 
+
+It is not necessary that these can't be applied using R/R model, it's just that they are not efficient. 
+ 
