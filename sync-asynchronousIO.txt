@@ -1,0 +1,65 @@
+Synchronous IO 
+
+Caller sends a request and blocks 
+
+During this time caller can't execute any code 
+
+Receiver responds to the request 
+
+OS/runtime unblocks the caller 
+
+Caller and receiver are in "sync" 
+
+ 
+
+Example of OS synchronous IO 
+
+A program asks OS to read disk 
+
+OS takes off the program main thread from the CPU 
+
+OS reads the disk and puts back the program on the CPU 
+
+Now program can resume execution 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Asynchronous IO 
+
+Caller sends a request 
+
+Caller is free to do anything during this period 
+
+How to know if response is ready? 
+
+Caller checks if response is ready (epoll - non-blocking I/O multiplexing) 
+
+Kernel writes completion to a shared queue/ring buffer when done (io_uring) 
+
+A new thread is spun up (offloads the blocking wait to another thread so the original caller stays free) 
+
+Caller gets the response 
+
+Caller and receiver are not in sync 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Synchronous vs asynchronous in request/response model 
+
+Synchronicity is a client property 
+
+Most client libraries these days are asynchronous 
+
+e.g. client sends an HTTP request and does other tasks 
